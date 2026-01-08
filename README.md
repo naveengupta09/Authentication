@@ -5,41 +5,24 @@ This project fulfills all the given task requirements, including secure authenti
 
 ---
 
-## 📌 Task Description
-
-### Task:
-Create a login and registration system using **React.js** and **Node.js**.
-
-### Requirements Fulfilled:
-- Login & Registration forms in React.js
-- Backend APIs using Node.js & MongoDB
-- JWT authentication
-- Protected dashboard page
-- User table displayed after login
-- User cannot access dashboard without authentication
-
----
-
 ## ✅ Features Implemented
 
 - 🔐 User Registration & Login
-- 🧾 Fields: Name, Date of Birth, Email, Password
 - 🔑 JWT-based Authentication
 - 🍪 Token stored securely (HTTP-only cookies)
 - 🛡️ Protected Routes
 - 📊 Dashboard with static user table
 - 🌙 Light & Dark Mode UI
-- 🚫 Unauthorized access prevention
 
 ---
 
 ## 🖼️ Screenshots
 
-### Login Page
-![Login Page](screenshots/login.png)
+### 🔐 Authentication Pages
 
-### Register Page
-![Register Page](screenshots/register.png)
+| Login Page | Register Page |
+|-----------|---------------|
+| ![Login Page](screenshots/login.png) | ![Register Page](screenshots/register.png) |
 
 ### Dashboard (Light Mode)
 ![Dashboard Light](screenshots/dashboard.png)
@@ -49,103 +32,6 @@ Create a login and registration system using **React.js** and **Node.js**.
 
 ### Users Table
 ![Users Table](screenshots/users.png)
-
----
-
-## 🏗️ Project Structure
-
-```md
-Authentication
-├── backend/
-│   ├── src/
-│   │   ├── config/
-│   │   │   └── database.js
-│   │   ├── controllers/
-│   │   │   ├── authController.js
-│   │   │   └── userController.js
-│   │   ├── middleware/
-│   │   │   └── authMiddleware.js
-│   │   ├── models/
-│   │   │   └── User.js
-│   │   ├── routes/
-│   │   │   ├── authRoutes.js
-│   │   │   └── userRoutes.js
-│   │   ├── seeds/
-│   │   │   └── user.js
-│   │   ├── services/
-│   │   ├── utils/
-│   │   │   └── tokenUtils.js
-│   │   └── server.js
-│   ├── .env
-│   ├── db.js
-│   ├── index.js
-│   ├── package-lock.json
-│   └── package.json
-├── frontend/
-│   ├── public/
-│   │   ├── avatar-alphabets/
-│   │   └── vite.svg
-│   ├── src/
-│   │   ├── assets/
-│   │   │   └── react.svg
-│   │   ├── components/
-│   │   │   ├── ui/
-│   │   │   │   ├── alert.jsx
-│   │   │   │   ├── avatar.jsx
-│   │   │   │   ├── badge.jsx
-│   │   │   │   ├── button.jsx
-│   │   │   │   ├── card.jsx
-│   │   │   │   ├── input.jsx
-│   │   │   │   ├── label.jsx
-│   │   │   │   ├── popover.jsx
-│   │   │   │   ├── select.jsx
-│   │   │   │   ├── sonner.jsx
-│   │   │   │   ├── table.jsx
-│   │   │   │   ├── tabs.jsx
-│   │   │   │   └── tooltip.jsx
-│   │   │   ├── AuthUserAvatar.jsx
-│   │   │   ├── Header.jsx
-│   │   │   ├── mode-toggle.jsx
-│   │   │   ├── ProtectedRoute.jsx
-│   │   │   ├── theme-provider.jsx
-│   │   │   └── TooltipWrapper.jsx
-│   │   ├── constant/
-│   │   │   └── avatarPlaceholder.js
-│   │   ├── lib/
-│   │   │   └── utils.js
-│   │   ├── pages/
-│   │   │   ├── DashboardPage.jsx
-│   │   │   ├── LoginPage.jsx
-│   │   │   ├── NotFound.jsx
-│   │   │   └── RegisterPage.jsx
-│   │   ├── services/
-│   │   │   └── api.js
-│   │   ├── stores/
-│   │   │   ├── authStore.js
-│   │   │   └── userStore.js
-│   │   ├── App.jsx
-│   │   ├── index.css
-│   │   └── main.jsx
-│   ├── .gitignore
-│   ├── components.json
-│   ├── eslint.config.js
-│   ├── index.html
-│   ├── jsconfig.json
-│   ├── package-lock.json
-│   ├── package.json
-│   ├── postcss.config.js
-│   ├── tailwind.config.js
-│   └── vite.config.js
-├── screenshots/
-│   ├── dashboard-dark.png
-│   ├── dashboard.png
-│   ├── login.png
-│   ├── register.png
-│   └── users.png
-├── .gitignore
-├── package.json
-└── README.md
-```
 
 ---
 
@@ -174,25 +60,6 @@ Authentication
 | GET | `/api/user` | Protected | Get all users |
 | GET | `/api/user/:id` | Protected | Get user by ID |
 | DELETE | `/api/user/:id` | Protected | Delete user by ID |
-
----
-
-## 🛡️ Route Protection
-
-- Protected routes use `authMiddleware`
-- Requests without a valid JWT cookie are rejected
-- Unauthorized users receive `401 Not Authorized`
-
----
-
-## 🔐 Authentication Flow
-
-1. User registers or logs in
-2. Backend validates credentials
-3. JWT token is generated
-4. Token is stored in **HTTP-only cookie**
-5. Protected routes verify token from cookies
-6. Authorized users can access dashboard & user APIs
 
 ---
 
@@ -243,6 +110,90 @@ Authentication
 | Environment | dotenv | Environment variables |
 | Logging | Ora | CLI logging & spinners |
 | Dev Tool | Nodemon | Auto-restart server |
+
+---
+
+## 🏗️ Project Structure
+
+```md
+Authentication
+├── backend/
+│   ├── src/
+│   │   ├── config/
+│   │   │   └── database.js
+│   │   ├── controllers/
+│   │   │   ├── authController.js
+│   │   │   └── userController.js
+│   │   ├── middleware/
+│   │   │   └── authMiddleware.js
+│   │   ├── models/
+│   │   │   └── User.js
+│   │   ├── routes/
+│   │   │   ├── authRoutes.js
+│   │   │   └── userRoutes.js
+│   │   ├── seeds/
+│   │   │   └── user.js
+│   │   ├── services/
+│   │   ├── utils/
+│   │   │   └── tokenUtils.js
+│   │   └── server.js
+│   ├── .env
+│   ├── db.js
+│   ├── index.js
+│   ├── package-lock.json
+│   └── package.json
+├── frontend/
+│   ├── public/
+│   │   ├── avatar-alphabets/
+│   │   └── vite.svg
+│   ├── src/
+│   │   ├── assets/
+│   │   │   └── react.svg
+│   │   ├── components/
+│   │   │   ├── ui/
+│   │   │   ├── AuthUserAvatar.jsx
+│   │   │   ├── Header.jsx
+│   │   │   ├── mode-toggle.jsx
+│   │   │   ├── ProtectedRoute.jsx
+│   │   │   ├── theme-provider.jsx
+│   │   │   └── TooltipWrapper.jsx
+│   │   ├── constant/
+│   │   │   └── avatarPlaceholder.js
+│   │   ├── lib/
+│   │   │   └── utils.js
+│   │   ├── pages/
+│   │   │   ├── DashboardPage.jsx
+│   │   │   ├── LoginPage.jsx
+│   │   │   ├── NotFound.jsx
+│   │   │   └── RegisterPage.jsx
+│   │   ├── services/
+│   │   │   └── api.js
+│   │   ├── stores/
+│   │   │   ├── authStore.js
+│   │   │   └── userStore.js
+│   │   ├── App.jsx
+│   │   ├── index.css
+│   │   └── main.jsx
+│   ├── .gitignore
+│   ├── components.json
+│   ├── eslint.config.js
+│   ├── index.html
+│   ├── jsconfig.json
+│   ├── package-lock.json
+│   ├── package.json
+│   ├── postcss.config.js
+│   ├── tailwind.config.js
+│   └── vite.config.js
+├── screenshots/
+│   ├── dashboard-dark.png
+│   ├── dashboard.png
+│   ├── login.png
+│   ├── register.png
+│   └── users.png
+├── .gitignore
+├── package.json
+└── README.md
+```
 
 ---
 
