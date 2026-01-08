@@ -39,6 +39,7 @@ import {
 import useAuthStore from "@/stores/authStore";
 import { userAPI } from "@/services/api";
 import Header from "@/components/Header";
+import { avatarPlaceholder } from "@/constant/avatarPlaceholder";
 
 const DashboardPage = () => {
   const { user, logout } = useAuthStore();
@@ -271,9 +272,20 @@ const DashboardPage = () => {
                           <TableRow key={userItem._id}>
                             <TableCell>
                               <div className="flex items-center gap-3">
-                                <div className="flex-shrink-0 h-10 w-10 bg-gradient-to-br from-blue-400 to-indigo-500 rounded-full flex items-center justify-center text-white font-semibold">
-                                  {userItem.name.charAt(0).toUpperCase()}
+                                <div className="h-10 w-10 bg-sky-500 rounded-full overflow-hidden flex-shrink-0">
+                                  <img
+                                    src={
+                                      avatarPlaceholder[
+                                        userItem?.name
+                                          ?.charAt(0)
+                                          .toLowerCase() || "default"
+                                      ]
+                                    }
+                                    className="w-full h-full object-contain"
+                                    alt=""
+                                  />
                                 </div>
+
                                 <div className="font-medium">
                                   {userItem.name}
                                 </div>

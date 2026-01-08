@@ -13,9 +13,11 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { Mail, Lock, Shield } from "lucide-react";
+import { Mail, Lock, Shield, Loader2 } from "lucide-react";
 import { authAPI } from "../services/api";
 import useAuthStore from "@/stores/authStore";
+import { ModeToggle } from "@/components/mode-toggle";
+import { toast } from "sonner";
 
 const LoginPage = () => {
   const navigate = useNavigate();
@@ -26,7 +28,6 @@ const LoginPage = () => {
     password: "",
   });
   const [error, setError] = useState("");
-  const [success, setSuccess] = useState("");
   const [loading, setLoading] = useState(false);
 
   const handleChange = (e) => {
@@ -38,7 +39,6 @@ const LoginPage = () => {
 
   const handleSubmit = async () => {
     setError("");
-    setSuccess("");
     setLoading(true);
 
     try {
@@ -46,8 +46,7 @@ const LoginPage = () => {
 
       // Store in Zustand
       login(response.user, response.token);
-
-      setSuccess("Login successful!");
+      toast.success("Login successful");
       setTimeout(() => {
         navigate("/dashboard");
       }, 500);
@@ -68,9 +67,9 @@ const LoginPage = () => {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br p-4">
+      <ModeToggle variant="" className="fixed z-50 top-2 right-2" />
       <Card className="w-full max-w-md bg-muted/50">
         <CardHeader className="space-y-1 text-center pb-6">
-
           <CardTitle className="text-2xl font-bold tracking-tight">
             Welcome back
           </CardTitle>
@@ -82,13 +81,6 @@ const LoginPage = () => {
             {error && (
               <Alert variant="destructive" className="py-2">
                 <AlertDescription className="text-sm">{error}</AlertDescription>
-              </Alert>
-            )}
-            {success && (
-              <Alert className="py-2 bg-green-50 text-green-900 border-green-200">
-                <AlertDescription className="text-sm">
-                  {success}
-                </AlertDescription>
               </Alert>
             )}
 
@@ -135,7 +127,14 @@ const LoginPage = () => {
               className="w-full h-12 rounded-xl"
               disabled={loading}
             >
-              {loading ? "Signing in..." : "Sign in"}
+              {loading ? (
+                <>
+                  <Loader2 className="animate-spin" />
+                  Signing in
+                </>
+              ) : (
+                "Sign in"
+              )}
             </Button>
           </div>
         </CardContent>

@@ -16,6 +16,8 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Calendar, Mail, Lock, User } from "lucide-react";
 import useAuthStore from "@/stores/authStore";
 import { authAPI } from "@/services/api";
+import { ModeToggle } from "@/components/mode-toggle";
+import { toast } from "sonner";
 
 const RegisterPage = () => {
   const navigate = useNavigate();
@@ -48,7 +50,7 @@ const RegisterPage = () => {
 
       // Store in Zustand
       login(response.user, response.token);
-
+      toast.success("Registration successful!");
       setSuccess("Registration successful!");
       setTimeout(() => {
         navigate("/dashboard");
@@ -70,6 +72,7 @@ const RegisterPage = () => {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br p-4">
+      <ModeToggle variant="" className="fixed z-50 top-2 right-2"/>
       <Card className="w-full bg-muted/50 max-w-md shadow-2xl">
         <CardHeader className="space-y-1 text-center pb-6">
           <CardTitle className="text-2xl font-bold tracking-tight">
