@@ -18,11 +18,19 @@ This project fulfills all the given task requirements, including secure authenti
 
 ## 🖼️ Screenshots
 
-### 🔐 Authentication Pages
+### Login Page
+<img
+  src="screenshots/login.png"
+  alt="Login Page"
+  style="width:420px;"
+/>
 
-| Login Page | Register Page |
-|-----------|---------------|
-| ![Login Page](screenshots/login.png) | ![Register Page](screenshots/register.png) |
+### Register Page
+<img
+  src="screenshots/register.png"
+  alt="Register Page"
+  style="width:420px;"
+/>
 
 ### Dashboard (Light Mode)
 ![Dashboard Light](screenshots/dashboard.png)
